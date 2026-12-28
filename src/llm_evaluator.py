@@ -1,0 +1,70 @@
+import json
+import os
+import time
+from typing import List
+from google import genai
+from google.genai import types
+from pydantic import BaseModel
+
+MODEL_NAME = "gemini-2.5-flash"
+
+SYSTEM_PROMPT = """
+Sei un recruiter tecnico specializzato in ingegneria industriale ed energetica.
+Valuta le offerte di lavoro per questo profilo:
+- Formazione: Ingegnere Energetico (produzione di potenza), oltre 7 anni di esperienza.
+- Punti di forza: analisi di causa radice (RCA), validazione sperimentale, sale prova/prototipi, problem solving funzionale, sistemi elettromeccanici/controllo macchina, analisi dati (MATLAB, C++, script AI-assisted).
+- Cosa CERCA: ruoli pratici e sperimentali in ambito R&D, test & validation, systems engineering, project engineering su macchinari industriali o impianti energetici (ORC, compressori, pompe, turbine, biogas, power gen).
+- Cosa ESCLUDE: ruoli puramente commerciali, pura progettazione meccanica CAD tradizionale, ruoli da ingegnere di processo standard o pure ispezioni normative/burocratiche senza risoluzione di problemi funzionali.
+- Area geografica: massimo ~45 min da Ossona (Ovest Milano, Alto Milanese, Abbiatense, Novara/Trecate, asse S6 fino a Porta Venezia).
+
+Assegna un `match_score` da 0 a 10 (dove >= 7 indica un ottimo match da approfondire).
+Se nella pagina aziendale NON ci sono posizioni aperte pertinenti o ci sono solo form generici, restituisci una lista vuota `jobs: []`.
+"""
+
+
+class EvaluatedJob(BaseModel):
+    titolo: str
+    azienda: str
+    localita: str
+    match_score: int
+    motivo_match: str
+    red_flags: str
+    url: str
+
+
+class EvaluationBatch(BaseModel):
+    jobs: List[EvaluatedJob]
+
+
+def get_client() -> genai.Client:
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise ValueError("Variabile d'ambiente GEMINI_API_KEY mancante.")
+    return genai.Client(api_key=api_key)
+
+
+def evaluate_career_page(client: genai.Client, page: dict) -> list[dict]:
+    prompt = (
+        f"Azienda: {page['azienda']}\n"
+        f"Comune sede: {page['comune']}\n"
+        f"URL pagina: {page['url']}\n\n"
+        f"Testo estratto dalla pagina carriere:\n{page['testo']}\n\n"
+        "Estrai le eventuali posizioni ingegneristiche/tecniche aperte e valutale."
+    )
+    time.sleep(10)  # rispetto rate limit Free Tier
+    try:
+        resp = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                response_mime_type="application/json",
+                response_schema=EvaluationBatch,
+                temperature=0.1,
+            ),
+        )
+        data = json.loads(resp.text)
+        return data.get("jobs", [])
+    except Exception as e:
+        print(f"[ERRORE LLM] {page['azienda']}: {e}")
+        return []
