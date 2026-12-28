@@ -6,7 +6,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 SYSTEM_PROMPT = """
 Sei un recruiter tecnico specializzato in ingegneria industriale ed energetica.
