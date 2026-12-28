@@ -94,26 +94,31 @@ def fetch_linkedin_alerts(days_back: int = 3) -> list[dict]:
             for tag in soup(["script", "style"]):
                 tag.decompose()
 
-            # Estrae il primo link diretto a un annuncio (oppure lascia vuoto se sono molti e ci pensa l'LLM)
-            job_links = []
+            # 1. Rimuove eventuali link duplicati di tracking/header,
+            # ma SOSTITUISCE ogni link di un annuncio con "testo [URL: https://...]"
+            seen_links = []
             for a in soup.find_all("a", href=True):
                 href = a["href"]
                 if "linkedin.com/jobs/view" in href or "linkedin.com/comm/jobs/view" in href:
                     clean = _clean_linkedin_url(href)
-                    if clean not in job_links:
-                        job_links.append(clean)
+                    if clean not in seen_links:
+                        seen_links.append(clean)
+                    anchor_text = re.sub(r"\s+", " ", a.get_text(separator=" ", strip=True))
+                    if anchor_text:
+                        a.replace_with(f" {anchor_text} [URL: {clean}] ")
+                    else:
+                        a.replace_with(f" [URL: {clean}] ")
 
             clean_text = re.sub(r"\s+", " ", soup.get_text(separator=" ", strip=True))
-            links_block = "\n".join(f"- {u}" for u in job_links[:15])
 
             results.append({
                 "azienda": "LinkedIn Job Alert (Email)",
                 "comune": "Da annuncio",
-                "url": job_links[0] if job_links else "https://www.linkedin.com/jobs/",
+                "url": "",  # meglio vuoto che un job_links[0] sbagliato come fallback!
                 "testo": (
                     f"Oggetto email: {subject}\n\n"
-                    f"Link diretti estratti:\n{links_block}\n\n"
-                    f"Contenuto email:\n{clean_text[:12000]}"
+                    f"Contenuto email (ogni annuncio ha il proprio link esplicito nel formato [URL: ...]):\n"
+                    f"{clean_text[:15000]}"
                 ),
             })
 
