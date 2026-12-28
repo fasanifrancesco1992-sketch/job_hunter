@@ -4,6 +4,7 @@ import os
 import pandas as pd
 from career_monitor import check_career_pages
 from llm_evaluator import get_client, evaluate_career_page
+from email_reader import fetch_linkedin_alerts
 
 DB_FILE = "data/jobs_db.json"
 
@@ -83,8 +84,12 @@ def main():
     print("\n=== 2. RICERCA JOBSPY ===")
     jobspy_pages = run_jobspy_search()
 
+    # 3. Lettura avvisi LinkedIn inoltrati su Gmail
+    print("\n=== 3. LETTURA EMAIL LINKEDIN ===")
+    email_pages = fetch_linkedin_alerts(days_back=3)
+
     # Uniamo tutto per passarlo a Gemini
-    all_candidates = changed_pages + jobspy_pages
+    all_candidates = changed_pages + jobspy_pages + email_pages
     print(f"\n=== 3. VALUTAZIONE LLM ({len(all_candidates)} elementi da analizzare) ===")
 
     for item in all_candidates:
