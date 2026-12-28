@@ -43,7 +43,7 @@ def get_client() -> genai.Client:
     return genai.Client(api_key=api_key)
 
 
-def evaluate_career_page(client: genai.Client, page: dict) -> list[dict]:
+def evaluate_career_page(client: genai.Client, page: dict, max_retries: int = 4) -> list[dict]:
     prompt = (
         f"Azienda: {page['azienda']}\n"
         f"Comune sede: {page['comune']}\n"
@@ -51,20 +51,34 @@ def evaluate_career_page(client: genai.Client, page: dict) -> list[dict]:
         f"Testo estratto dalla pagina carriere:\n{page['testo']}\n\n"
         "Estrai le eventuali posizioni ingegneristiche/tecniche aperte e valutale."
     )
-    time.sleep(10)  # rispetto rate limit Free Tier
-    try:
-        resp = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                response_mime_type="application/json",
-                response_schema=EvaluationBatch,
-                temperature=0.1,
-            ),
-        )
-        data = json.loads(resp.text)
-        return data.get("jobs", [])
-    except Exception as e:
-        print(f"[ERRORE LLM] {page['azienda']}: {e}")
-        return []
+
+    time.sleep(10)  # rispetto rate limit base Free Tier
+
+    for attempt in range(1, max_retries + 1):
+        try:
+            resp = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    response_schema=EvaluationBatch,
+                    temperature=0.1,
+                ),
+            )
+            data = json.loads(resp.text)
+            return data.get("jobs", [])
+        except Exception as e:
+            err_str = str(e)
+            is_transient = "503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str
+            if is_transient and attempt < max_retries:
+                wait_seconds = 15 * (2 ** (attempt - 1))  # 15s, 30s, 60s
+                print(
+                    f"[RETRY {attempt}/{max_retries}] Picco di carico LLM su {page['azienda']}. "
+                    f"Attendo {wait_seconds}s..."
+                )
+                time.sleep(wait_seconds)
+            else:
+                print(f"[ERRORE LLM] {page['azienda']}: {e}")
+                return []
+    return []
