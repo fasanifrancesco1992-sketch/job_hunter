@@ -41,7 +41,7 @@ def run_jobspy_search() -> list[dict]:
         print(f"[JOBSPY] Ricerca: {q}")
         try:
             df = scrape_jobs(
-                site_name=["indeed", "linkedin"],
+                site_name=["indeed"],
                 search_term=q,
                 location="Magenta, Lombardy, Italy",
                 distance=25,
