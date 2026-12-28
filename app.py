@@ -1,9 +1,36 @@
+import hmac
 import json
 import os
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Job Hunter - Dashboard", layout="wide")
+
+def check_password() -> bool:
+    """Restituisce True se l'utente ha inserito la password corretta."""
+    def password_entered():
+        if hmac.compare_digest(st.session_state["password"], st.secrets["APP_PASSWORD"]):
+            st.session_state["password_correct"] = True
+            del st.session_state["password"]  # non conserva la password in memoria
+        else:
+            st.session_state["password_correct"] = False
+
+    if st.session_state.get("password_correct", False):
+        return True
+
+    st.text_input(
+        "Inserisci la password per accedere",
+        type="password",
+        on_change=password_entered,
+        key="password",
+    )
+    if "password_correct" in st.session_state and not st.session_state["password_correct"]:
+        st.error("Password errata")
+    return False
+
+
+if not check_password():
+    st.stop()
 st.title("Job Hunter — Annunci Filtrati")
 
 DB_FILE = "data/jobs_db.json"
