@@ -1,0 +1,123 @@
+[
+  {
+    "titolo": "Test Engineer Elettrico/Elettronico",
+    "azienda": "ASE S.p.A.",
+    "localita": "San Giorgio su Legnano (MI)",
+    "match_score": 8,
+    "motivo_match": "La posizione si allinea perfettamente con i punti di forza del candidato: testing, validazione sperimentale, sistemi elettromeccanici e controllo macchina. La sede di lavoro a San Giorgio su Legnano rientra perfettamente nel raggio di 45 minuti da Ossona.",
+    "red_flags": "Il settore di riferimento è quello aeronautico/aerospaziale, che potrebbe richiedere normative specifiche (es. EN 9100, DO-160), pur valorizzando fortemente le competenze di laboratorio e analisi dati del candidato.",
+    "url": "https://www.ase-spa.com/careers/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "ADDETTO AFTER SALES & SERVICE",
+    "azienda": "BCS Group / MOSA",
+    "localita": "Cusago (MI)",
+    "match_score": 6,
+    "motivo_match": "Il ruolo prevede la gestione di problemi complessi e analisi dati nel settore dei gruppi elettrogeni e motosaldatrici, vicinissimo geograficamente a Ossona (Cusago).",
+    "red_flags": "La posizione è fortemente orientata al supporto post-vendita e alla relazione con il cliente, meno vicina alla pura R&D o testing sperimentale.",
+    "url": "http://www.mosa.it/it/work-with-us",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Tecnico di Collaudo - settore Elettrico/Elettronico",
+    "azienda": "ASE S.p.A.",
+    "localita": "San Giorgio su Legnano (MI)",
+    "match_score": 6,
+    "motivo_match": "Ruolo pratico in area test/collaudo in una sede vicina ad Ossona. Tuttavia, il profilo ricercato potrebbe essere più orientato a un diploma o a mansioni operative rispetto al livello di seniorità ed esperienza accademica (ingegnere energetico con >7 anni di esperienza) del candidato.",
+    "red_flags": "Possibile sottodimensionamento rispetto al livello di esperienza e ai ruoli di systems/R&D cercati dal candidato.",
+    "url": "https://www.ase-spa.com/careers/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Electromagnetic Design Engineer",
+    "azienda": "Tamini Trasformatori S.r.l.",
+    "localita": "Legnano",
+    "match_score": 5,
+    "motivo_match": "Ingegneria di dettaglio e calcolo elettromagnetico/termico. Richiede laurea in ingegneria elettrica (il candidato è energetico) e si focalizza sul calcolo piuttosto che su test, validazione o prototipi.",
+    "red_flags": "Focus sul calcolo teorico di trasformatori anziché su sperimentazione, sale prova o macchinari energetici.",
+    "url": "https://www.tamini.it/it/people-ita/opportunita-di-carriera/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Auxiliary Systems Electrical Designer",
+    "azienda": "Tamini Trasformatori S.r.l.",
+    "localita": "Legnano",
+    "match_score": 4,
+    "motivo_match": "Richiede progettazione elettrica con EPLAN di quadri in bassa tensione. Il candidato ha competenze su sistemi elettromeccanici ma cerca ruoli più sistemistici/sperimentali e non pura progettazione CAD elettrica.",
+    "red_flags": "Pura progettazione elettrica CAD/EPLAN, mancanza di focus su R&D o testing.",
+    "url": "https://www.tamini.it/it/people-ita/opportunita-di-carriera/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Industrial Engineer",
+    "azienda": "Tamini Trasformatori S.r.l.",
+    "localita": "Novara",
+    "match_score": 4,
+    "motivo_match": "Ruolo focalizzato su tempi e metodi, Lean manufacturing e cicli produttivi. Il candidato ha oltre 7 anni di esperienza e cerca ruoli R&D, test e systems engineering, non ingegneria di processo/industriale standard.",
+    "red_flags": "Ingegneria di processo standard ed efficientamento produttivo esclusi dal candidato.",
+    "url": "https://www.tamini.it/it/people-ita/opportunita-di-carriera/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "STAGE - INDUSTRIAL ENGINEER",
+    "azienda": "BCS Group",
+    "localita": "Abbiategrasso e Cusago (MI)",
+    "match_score": 4,
+    "motivo_match": "Buona vicinanza geografica e focus sui processi produttivi.",
+    "red_flags": "Si tratta di uno stage focalizzato su Lean Manufacturing e ingegneria di processo/industriale standard, non adatto a un profilo senior con oltre 7 anni di esperienza in R&D e validazione.",
+    "url": "http://www.mosa.it/it/work-with-us",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Systems Developer",
+    "azienda": "TPS Group",
+    "localita": "Gallarate (VA)",
+    "match_score": 4,
+    "motivo_match": "La posizione richiede competenze di programmazione e analisi dati, vicine al profilo, ma l'ambito di applicazione è strettamente aeronautico/aerospaziale e software/avionico, lontano dal settore energetico e dei macchinari industriali desiderato.",
+    "red_flags": "Ambito aeronautico/avionico, RAL non allineata con oltre 7 anni di esperienza (offerta 28k-30k).",
+    "url": "https://lavora-con-noi.tps-group.it/apply/add/P02_108/IT",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Proposal Engineer",
+    "azienda": "Tamini Trasformatori S.r.l.",
+    "localita": "Legnano",
+    "match_score": 3,
+    "motivo_match": "Il ruolo è di natura commerciale/tecnico-commerciale (preventivazione e bandi di gara), estraneo alle attività pratiche, di test o di R&D ricercate dal candidato.",
+    "red_flags": "Ruolo commerciale/offerte, nessuna attinenza con prototipi, sale prova o validazione sperimentale.",
+    "url": "https://www.tamini.it/it/people-ita/opportunita-di-carriera/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "NEOLAUREATO IN INGEGNERIA ELETTRICA/ELETTRONICA",
+    "azienda": "BCS Group / MOSA",
+    "localita": "Cusago (MI)",
+    "match_score": 3,
+    "motivo_match": "Ambito di prodotto coerente (gruppi elettrogeni ed elettronica di potenza) e localita ottima.",
+    "red_flags": "La posizione è esplicitamente riservata a neolaureati, mentre il candidato possiede oltre 7 anni di esperienza.",
+    "url": "http://www.mosa.it/it/work-with-us",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Electromechanical Design Engineer",
+    "azienda": "Tamini Trasformatori S.r.l.",
+    "localita": "Legnano",
+    "match_score": 2,
+    "motivo_match": "Richiede pura progettazione meccanica 2D/3D di carpenteria e trasformatori. Il candidato esclude esplicitamente la pura progettazione meccanica CAD tradizionale.",
+    "red_flags": "Pura progettazione meccanica CAD tradizionale esplicitamente esclusa dal profilo.",
+    "url": "https://www.tamini.it/it/people-ita/opportunita-di-carriera/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  }
+]
