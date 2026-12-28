@@ -22,8 +22,8 @@ def save_db(jobs: list[dict]) -> None:
         json.dump(jobs, f, indent=2, ensure_ascii=False)
 
 
-def run_jobspy_search() -> list[dict]:
-    """Cerca annunci recenti su Indeed/LinkedIn nell'area ovest Milano."""
+def run_jobspy_search(seen_urls: set[str], seen_keys: set[str]) -> list[dict]:
+    """Cerca annunci degli ultimi 3 mesi su Indeed nel raggio di 30 km da Ossona."""
     try:
         from jobspy import scrape_jobs
     except ImportError:
@@ -31,12 +31,15 @@ def run_jobspy_search() -> list[dict]:
         return []
 
     queries = [
-        "R&D Engineer",
-        "Test Engineer",
-        "Validation Engineer",
-        "Project Engineer energia",
+        '"R&D Engineer" OR "Ricerca e Sviluppo"',
+        '"Test Engineer" OR "Validation Engineer" OR "Collaudo"',
+        '"Reliability Engineer" OR "Failure Analysis" OR "DFMEA"',
+        '"Systems Engineer" OR "System Engineer"',
+        '"Project Engineer" (energia OR compressori OR turbine OR idraulica OR impianti)',
+        '"Ingegnere Energetico" OR "Termodinamico"',
     ]
     results = []
+    batch_urls = set()
 
     for q in queries:
         print(f"[JOBSPY] Ricerca: {q}")
@@ -44,28 +47,43 @@ def run_jobspy_search() -> list[dict]:
             df = scrape_jobs(
                 site_name=["indeed"],
                 search_term=q,
-                location="Magenta, Lombardy, Italy",
-                distance=25,
-                results_wanted=10,
-                hours_old=48,
+                location="Ossona, Lombardy, Italy",
+                distance=30,
+                results_wanted=25,
+                hours_old=2160,  # ultimi 90 giorni (3 mesi)
                 country_indeed="Italy",
             )
             if df is None or df.empty:
                 continue
 
+            print(f"  -> {len(df)} risultati grezzi trovati")
             for _, row in df.iterrows():
                 desc = str(row.get("description", ""))
                 if len(desc) < 100:
                     continue
+
+                url = str(row.get("job_url", "")).strip()
+                company = str(row.get("company", "N/A")).strip()
+                title = str(row.get("title", "")).strip()
+                key = f"{company.lower()}|{title.lower()}"
+
+                # Evita duplicati sia dentro la stessa ricerca sia già presenti nel DB
+                if (url and (url in seen_urls or url in batch_urls)) or key in seen_keys:
+                    continue
+
+                if url:
+                    batch_urls.add(url)
+
                 results.append({
-                    "azienda": str(row.get("company", "N/A")),
+                    "azienda": company,
                     "comune": str(row.get("location", "N/A")),
-                    "url": str(row.get("job_url", "")),
-                    "testo": f"Titolo: {row.get('title', '')}\n\n{desc[:10000]}",
+                    "url": url,
+                    "testo": f"Titolo: {title}\n\n{desc[:10000]}",
                 })
         except Exception as e:
             print(f"[ERRORE JOBSPY] Query '{q}': {e}")
 
+    print(f"[JOBSPY] Annunci unici nuovi da valutare: {len(results)}")
     return results
 
 
@@ -73,6 +91,7 @@ def main():
     client = get_client()
     db = load_db()
     seen_keys = {f"{j.get('azienda', '').lower()}|{j.get('titolo', '').lower()}" for j in db}
+    seen_urls = {str(j.get("url", "")).strip() for j in db if j.get("url")}
     today = datetime.date.today().isoformat()
     new_count = 0
 
@@ -80,9 +99,9 @@ def main():
     print("=== 1. CONTROLLO PAGINE CARRIERA ===")
     changed_pages = check_career_pages("data/companies.csv")
 
-    # 2. Ricerca ibrida su Indeed/LinkedIn
+    # 2. Ricerca mirata su Indeed (ultimi 3 mesi, max 30 km da Ossona)
     print("\n=== 2. RICERCA JOBSPY ===")
-    jobspy_pages = run_jobspy_search()
+    jobspy_pages = run_jobspy_search(seen_urls, seen_keys)
 
     # 3. Lettura avvisi LinkedIn inoltrati su Gmail
     print("\n=== 3. LETTURA EMAIL LINKEDIN ===")
@@ -90,7 +109,7 @@ def main():
 
     # Uniamo tutto per passarlo a Gemini
     all_candidates = changed_pages + jobspy_pages + email_pages
-    print(f"\n=== 3. VALUTAZIONE LLM ({len(all_candidates)} elementi da analizzare) ===")
+    print(f"\n=== 4. VALUTAZIONE LLM ({len(all_candidates)} elementi da analizzare) ===")
 
     for item in all_candidates:
         evaluated = evaluate_career_page(client, item)
@@ -102,6 +121,8 @@ def main():
             job["stato"] = "Nuovo"
             db.append(job)
             seen_keys.add(key)
+            if job.get("url"):
+                seen_urls.add(str(job["url"]).strip())
             new_count += 1
             print(f"  + [{job['match_score']}/10] {job['titolo']} @ {job['azienda']}")
 
