@@ -4,3 +4,4 @@ pandas
 python-jobspy
 google-genai
 pydantic
+streamlit
