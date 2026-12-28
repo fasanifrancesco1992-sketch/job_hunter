@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 
+
 SYSTEM_PROMPT = """
 Sei un recruiter tecnico specializzato in ingegneria industriale ed energetica.
 Valuta le offerte di lavoro per questo profilo:
@@ -20,7 +21,21 @@ Valuta le offerte di lavoro per questo profilo:
 Assegna un `match_score` da 0 a 10 (dove >= 7 indica un ottimo match da approfondire).
 Se nella pagina aziendale NON ci sono posizioni aperte pertinenti o ci sono solo form generici, restituisci una lista vuota `jobs: []`.
 """
+PROFILE_PATH = "data/my_profile.md"
 
+
+def load_system_prompt() -> str:
+    base_rules = (
+        "Sei un recruiter tecnico rigoroso specializzato in ingegneria industriale ed energetica.\n"
+        "Valuta ogni annuncio rispetto al profilo qui sotto e assegna un `match_score` da 0 a 10.\n"
+        "Nel campo `motivo_match` scrivi in 1-2 righe concrete il collegamento con le competenze del profilo.\n"
+        "Nel campo `red_flags` segnala eventuali criticità (distanza, body rental, ruolo troppo CAD/normativo/commerciale, lingua, ecc.).\n"
+        "Se nella pagina aziendale NON ci sono posizioni aperte pertinenti o ci sono solo form generici, restituisci `jobs: []`.\n\n"
+    )
+    if os.path.exists(PROFILE_PATH):
+        with open(PROFILE_PATH, "r", encoding="utf-8") as f:
+            return base_rules + f.read()
+    return base_rules + SYSTEM_PROMPT  # fallback se il file manca
 
 class EvaluatedJob(BaseModel):
     titolo: str
@@ -60,7 +75,7 @@ def evaluate_career_page(client: genai.Client, page: dict, max_retries: int = 4)
                 model=MODEL_NAME,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_PROMPT,
+                    system_instruction=load_system_prompt(),
                     response_mime_type="application/json",
                     response_schema=EvaluationBatch,
                     temperature=0.1,
