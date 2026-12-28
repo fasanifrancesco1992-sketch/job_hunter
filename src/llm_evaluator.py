@@ -31,6 +31,7 @@ def load_system_prompt() -> str:
         "Nel campo `motivo_match` scrivi in 1-2 righe concrete il collegamento con le competenze del profilo.\n"
         "Nel campo `red_flags` segnala eventuali criticità (distanza, body rental, ruolo troppo CAD/normativo/commerciale, lingua, ecc.).\n"
         "Se nella pagina aziendale NON ci sono posizioni aperte pertinenti o ci sono solo form generici, restituisci `jobs: []`.\n\n"
+        "Nel campo `ral` riporta la retribuzione o l'intervallo di RAL se indicato nell'annuncio (altrimenti scrivi 'Non specificata').\n"
     )
     if os.path.exists(PROFILE_PATH):
         with open(PROFILE_PATH, "r", encoding="utf-8") as f:
@@ -41,6 +42,7 @@ class EvaluatedJob(BaseModel):
     titolo: str
     azienda: str
     localita: str
+    ral: str  # es. "40.000 - 45.000 €" oppure "Non specificata"
     match_score: int
     motivo_match: str
     red_flags: str
