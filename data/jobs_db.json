@@ -99,6 +99,17 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Project Technical Engineer",
+    "azienda": "Hitachi Energy",
+    "localita": "Milano, Lombardia, Italia",
+    "match_score": 6,
+    "motivo_match": "Settore energia e power generation coerente con il background in ingegneria energetica.",
+    "red_flags": "Ruolo potenzialmente orientato alla gestione documentale/progettazione impiantistica di massima senza attività pratiche in sala prova o prototipi.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4472044324",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Electromagnetic Design Engineer",
     "azienda": "Tamini Trasformatori S.r.l.",
     "localita": "Legnano",
@@ -161,6 +172,17 @@
     "motivo_match": "La posizione richiede competenze di programmazione e analisi dati, vicine al profilo, ma l'ambito di applicazione è strettamente aeronautico/aerospaziale e software/avionico, lontano dal settore energetico e dei macchinari industriali desiderato.",
     "red_flags": "Ambito aeronautico/avionico, RAL non allineata con oltre 7 anni di esperienza (offerta 28k-30k).",
     "url": "https://lavora-con-noi.tps-group.it/apply/add/P02_108/IT",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "PROJECT ENGINEERING MANAGER",
+    "azienda": "SIMECO Engineers & Contractors",
+    "localita": "Milano, Lombardia, Italia",
+    "match_score": 4,
+    "motivo_match": "Il profilo di project/systems engineering è affine, ma la localizzazione a Milano eccede il raggio ottimale ed è focalizzata su impianti di grandi dimensioni rispetto alla preferenza per macchinari/sale prova.",
+    "red_flags": "Possibile gestione burocratica/impiantistica pura e distanza geografica.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4504797560",
     "data_rilevazione": "2026-12-28",
     "stato": "Nuovo"
   },
