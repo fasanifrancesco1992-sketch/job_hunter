@@ -66,9 +66,10 @@ st.write(f"Annunci mostrati: **{len(filtered)}** su {len(df)}")
 
 for _, row in filtered.iterrows():
     score = row.get("match_score", 0)
+    ral = row.get("ral", "Non specificata")
     badge = "🟢" if score >= 8 else ("🟡" if score >= 6 else "⚪")
     with st.expander(f"{badge} [{score}/10] {row.get('titolo')} — {row.get('azienda')} ({row.get('localita')})"):
-        st.markdown(f"**Data rilevazione:** {row.get('data_rilevazione', 'N/A')}")
+        st.markdown(f"**Data rilevazione:** {row.get('data_rilevazione', 'N/A')} | **RAL:** {ral}")
         st.markdown(f"**Perché è in target:** {row.get('motivo_match', '')}")
         if row.get("red_flags"):
             st.markdown(f"**Attenzione / Red flags:** {row.get('red_flags')}")
