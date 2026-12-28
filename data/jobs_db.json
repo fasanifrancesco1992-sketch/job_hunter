@@ -1,5 +1,16 @@
 [
   {
+    "titolo": "R&D Engineer - Engines",
+    "azienda": "Risorse Professional",
+    "localita": "Parabiago, Lombardia, Italia",
+    "match_score": 9,
+    "motivo_match": "Il ruolo di R&D Engineer su motori/sistemi meccanici a Parabiago e vicinissimo ad Ossona (~15 min) rispecchia esattamente il profilo di ricerca e sviluppo su macchinari industriali, sistemi elettromeccanici e validazione sperimentale.",
+    "red_flags": "Nessuna red flag evidente dalla descrizione sommaria, richiede verifica delle tecnologie specifiche utilizzate.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4503822386",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Test Engineer Elettrico/Elettronico",
     "azienda": "ASE S.p.A.",
     "localita": "San Giorgio su Legnano (MI)",
@@ -7,6 +18,39 @@
     "motivo_match": "La posizione si allinea perfettamente con i punti di forza del candidato: testing, validazione sperimentale, sistemi elettromeccanici e controllo macchina. La sede di lavoro a San Giorgio su Legnano rientra perfettamente nel raggio di 45 minuti da Ossona.",
     "red_flags": "Il settore di riferimento è quello aeronautico/aerospaziale, che potrebbe richiedere normative specifiche (es. EN 9100, DO-160), pur valorizzando fortemente le competenze di laboratorio e analisi dati del candidato.",
     "url": "https://www.ase-spa.com/careers/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Verification Validation Engineer",
+    "azienda": "IKOS GROUP",
+    "localita": "Milano, Lombardia, Italia",
+    "match_score": 8,
+    "motivo_match": "Ottimo match per attività di test & validation, forte affinità con la validazione sperimentale e problem solving funzionale.",
+    "red_flags": "Essendo una società di consulenza, bisogna verificare il cliente finale e la sede effettiva di lavoro.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4487724649",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Project Engineer",
+    "azienda": "Innomotics",
+    "localita": "Milano, Lombardia, Italia",
+    "match_score": 7,
+    "motivo_match": "Ingegneria di progetto su sistemi elettromeccanici, vicino al profilo di systems/project engineering cercato.",
+    "red_flags": "Distanza da Ossona verso Milano e potenziale componente di gestione commessa standard.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4498721750",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Project Technical Engineer (m/f/d)",
+    "azienda": "Hitachi Energy",
+    "localita": "Milano, Lombardia, Italia",
+    "match_score": 7,
+    "motivo_match": "Inquadramento tecnico in Hitachi Energy, coerente con il background in ingegneria energetica e di potenza.",
+    "red_flags": "Possibile forte stampo impiegatizio/gestionale rispetto alla R&D pura in sale prova.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4472044324",
     "data_rilevazione": "2026-12-28",
     "stato": "Nuovo"
   },
@@ -33,6 +77,28 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Project Developer - Biometano",
+    "azienda": "Renera AG",
+    "localita": "Milano, Lombardia, Italia",
+    "match_score": 6,
+    "motivo_match": "Settore biogas/biometano perfettamente in linea con il profilo energetico. Richiede competenze tecniche di impianto.",
+    "red_flags": "Potrebbe virare su aspetti commerciali, autorizzativi e di business development.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4505916786",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Project Engineer",
+    "azienda": "Turner Energy Control Solutions",
+    "localita": "Desio, Lombardia, Italia",
+    "match_score": 6,
+    "motivo_match": "Ambito energy/control solutions affine ai sistemi elettromeccanici e controllo macchina.",
+    "red_flags": "Desio è oltre i 45 minuti da Ossona attraversando l'area nord di Milano.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4505167570",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Electromagnetic Design Engineer",
     "azienda": "Tamini Trasformatori S.r.l.",
     "localita": "Legnano",
@@ -40,6 +106,17 @@
     "motivo_match": "Ingegneria di dettaglio e calcolo elettromagnetico/termico. Richiede laurea in ingegneria elettrica (il candidato è energetico) e si focalizza sul calcolo piuttosto che su test, validazione o prototipi.",
     "red_flags": "Focus sul calcolo teorico di trasformatori anziché su sperimentazione, sale prova o macchinari energetici.",
     "url": "https://www.tamini.it/it/people-ita/opportunita-di-carriera/",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Project Management Engineer (Portfolio Monitoring and Reporting)",
+    "azienda": "Saipem",
+    "localita": "Milano, Lombardia, Italia",
+    "match_score": 5,
+    "motivo_match": "Ruolo di project management in ambito energy, ma molto orientato al monitoraggio e reporting piuttosto che alla prototipazione o test sperimentali.",
+    "red_flags": "Possibile natura burocratica/gestionale del ruolo, distanza al limite da Ossona (Milano centro).",
+    "url": "https://www.linkedin.com/comm/jobs/view/4504590319",
     "data_rilevazione": "2026-12-28",
     "stato": "Nuovo"
   },
@@ -106,6 +183,17 @@
     "motivo_match": "Ambito di prodotto coerente (gruppi elettrogeni ed elettronica di potenza) e localita ottima.",
     "red_flags": "La posizione è esplicitamente riservata a neolaureati, mentre il candidato possiede oltre 7 anni di esperienza.",
     "url": "http://www.mosa.it/it/work-with-us",
+    "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Hardware Technical Support Specialist – POS & Retail Systems",
+    "azienda": "Brain Technologies",
+    "localita": "Milano",
+    "match_score": 3,
+    "motivo_match": "Il candidato ha oltre 7 anni di esperienza e un profilo da Ingegnere Energetico specializzato in macchinari industriali, turbomacchine e R&D, mentre la posizione riguarda il supporto tecnico hardware, help desk e troubleshooting su sistemi POS e retail, risultando notevolmente sottodimensionata rispetto al suo background di alto livello.",
+    "red_flags": "Ruolo focalizzato su IT retail, POS e supporto help desk/ticketing anziché su impianti energetici, macchinari pesanti o R&D avanzato.",
+    "url": "https://it.indeed.com/viewjob?jk=06ccc01f9a509479",
     "data_rilevazione": "2026-12-28",
     "stato": "Nuovo"
   },
