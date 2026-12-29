@@ -1,17 +1,5 @@
 [
   {
-    "titolo": "Senior Project Engineer - Machine Tools",
-    "azienda": "Yamazaki Mazak (tramite CarusiHR & Co.)",
-    "localita": "Cerro Maggiore (MI)",
-    "ral": "€45.000 - €50.000 + auto aziendale",
-    "match_score": 6,
-    "motivo_match": "Buona vicinanza geografica e focus su macchine industriali complesse, pur essendoci una forte componente di progettazione e supporto prevendita.",
-    "red_flags": "Tramite agenzia di selezione (intermediario) e presenza di attività di disegno 2D/3D e layout a supporto della prevendita che riducono la parte di test/RCA.",
-    "url": "https://www.linkedin.com/jobs/view/4505934410",
-    "data_rilevazione": "2026-12-29",
-    "stato": "Nuovo"
-  },
-  {
     "titolo": "PROJECT ENGINEER - 2026.FTM.PE",
     "azienda": "FRANCO TOSI MECCANICA S.P.A.",
     "localita": "Legnano, Lombardia, Italia",
@@ -45,6 +33,18 @@
     "red_flags": "Richiesta laurea in ingegneria elettronica/automazione anziché energetica, ma le competenze di testing, scripting Python e RCA compensano pienamente.",
     "url": "https://it.indeed.com/viewjob?jk=b8ae66d8c78fecc9",
     "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Senior Test Engineer",
+    "azienda": "Wyser",
+    "localita": "Milano",
+    "ral": "Non specificata",
+    "match_score": 8,
+    "motivo_match": "Forte allineamento con le competenze di validazione sperimentale e testing su banco.",
+    "red_flags": "Società di ricerca e selezione (agenzia per il lavoro).",
+    "url": "https://www.linkedin.com/comm/jobs/view/4505007822/",
+    "data_rilevazione": "2026-12-29",
     "stato": "Nuovo"
   },
   {
@@ -300,6 +300,54 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Senior Project Engineer - Machine Tools",
+    "azienda": "Yamazaki Mazak (tramite CarusiHR & Co.)",
+    "localita": "Cerro Maggiore (MI)",
+    "ral": "€45.000 - €50.000 + auto aziendale",
+    "match_score": 6,
+    "motivo_match": "Buona vicinanza geografica e focus su macchine industriali complesse, pur essendoci una forte componente di progettazione e supporto prevendita.",
+    "red_flags": "Tramite agenzia di selezione (intermediario) e presenza di attività di disegno 2D/3D e layout a supporto della prevendita che riducono la parte di test/RCA.",
+    "url": "https://www.linkedin.com/jobs/view/4505934410",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "SENIOR HARDWARE DESIGN ENGINEER – SISTEMI DI TEST AUTOMOTIVE",
+    "azienda": "Tor - Senior & Executive Search (per azienda cliente)",
+    "localita": "Lissone, LOM, Italy",
+    "ral": "Fino a 70.000 €",
+    "match_score": 6,
+    "motivo_match": "Buona focalizzazione su test, validazione di laboratorio e sistemi complessi, ma il focus specifico è sulla progettazione hardware di schede elettroniche (analogico/digitale) anziché su macchine o sistemi energetici.",
+    "red_flags": "Sede a Lissone (fuori zona rispetto a Ossona, circa 50+ km). Ruolo fortemente incentrato su electronic hardware design e PCB layout piuttosto che su sistemi elettromeccanici o termofluidodinamici.",
+    "url": "https://it.indeed.com/viewjob?jk=bf3b28b7fedf0176",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Monitoring & Control Engineer, Business Development",
+    "azienda": "Xylem",
+    "localita": "Lainate (MI)",
+    "ral": "€34,500 - €51,900",
+    "match_score": 6,
+    "motivo_match": "Buona vicinanza geografica e focus su sistemi elettromeccanici, quadri elettrici e collaudo impianti, anche se fortemente orientato al supporto commerciale.",
+    "red_flags": "Forte componente di supporto tecnico-commerciale e preventivazione; titolo di studio richiesto leggermente orientato all'elettronica/informatica rispetto all'energetica pura.",
+    "url": "https://it.indeed.com/viewjob?jk=95fb7686d3c6b1a6",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Tecnico Collaudatore",
+    "azienda": "SECONDO MONA S.p.a.",
+    "localita": "Somma Lombardo, VA",
+    "ral": "30.000 € - 35.000 €",
+    "match_score": 6,
+    "motivo_match": "Il ruolo richiede test funzionali e validazione su banchi prova per sistemi elettromeccanici/oleodinamici, affini all'esperienza del candidato.",
+    "red_flags": "Richiede un diploma tecnico e non una laurea magistrale; la sede a Somma Lombardo è a circa 35-40 min da Ossona ma comunque in altra provincia.",
+    "url": "https://it.indeed.com/viewjob?jk=eb9649a3373bc33d",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "PROGRAMMATORE PLC",
     "azienda": "Reverse",
     "localita": "Verano Brianza, MB",
@@ -540,6 +588,54 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Firmware Engineer",
+    "azienda": "Pietro Fiorentini",
+    "localita": "Rosate (MI)",
+    "ral": "40.000 - 55.000 euro",
+    "match_score": 5,
+    "motivo_match": "Buona vicinanza geografica e contesto R&D su sistemi integrati, ma il focus è fortemente specialistico sul firmware embedded (C/FreeRTOS) rispetto al background elettromeccanico e termofluidodinamico del candidato.",
+    "red_flags": "Ruolo principalmente di sviluppo software embedded/firmware rispetto alle competenze core di termofluidodinamica, banchi prova e macchine del candidato.",
+    "url": "https://it.indeed.com/viewjob?jk=d52d368981e7a45d",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "AIT Engineer (Assembly, Integration and Test)",
+    "azienda": "Skytechnology (Akronos Technologies Group)",
+    "localita": "Lombardia, Italia",
+    "ral": "Non specificata",
+    "match_score": 5,
+    "motivo_match": "Il ruolo prevede attività pratiche di test, integrazione elettromeccanica e gestione delle non conformità, vicine al background di validazione e problem solving del candidato, sebbene orientato al settore aerospaziale anziché industriale.",
+    "red_flags": "Settore aerospaziale (spazio) diverso dal core di macchine industriali del candidato; azienda del gruppo Akronos con possibili dinamiche di consulenza/servizi ingegneristici; localizzazione precisa non specificata (Lom, Italy).",
+    "url": "https://it.indeed.com/viewjob?jk=d1460691a2a424ac",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "SERVICE & MAINTENANCE SPECIALIST E-MOBILITY",
+    "azienda": "Edison",
+    "localita": "Milano, LOM, Italy",
+    "ral": "40.000,00 € - 45.000,00 €",
+    "match_score": 5,
+    "motivo_match": "Richiede competenze elettrotecniche e di diagnostica guasti su impianti, ma il focus operativo è sulle infrastrutture di ricarica anziché su macchine industriali o sistemi energetici complessi.",
+    "red_flags": "Richiesta formazione da Perito anziché Laurea Magistrale in Ingegneria; ruolo fortemente improntato alla gestione service sul campo e coordinamento manutentori più che su R&D o testing avanzato.",
+    "url": "https://it.indeed.com/viewjob?jk=e3340c11d38f0608",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Project & Proposal Developer | Efficienza Energetica",
+    "azienda": "desmo®",
+    "localita": "Milano (In sede)",
+    "ral": "Non specificata",
+    "match_score": 5,
+    "motivo_match": "Competenze di project engineering e impianti energetici applicabili, pur virando verso il lato proposal.",
+    "red_flags": "Sede a Milano (circa 45-50 min da Ossona con traffico), ruolo potenzialmente più commerciale/proposal.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4504669241/",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Project Engineer - (CATEGORIE PROTETTE L.68/99)",
     "azienda": "Johnson Controls",
     "localita": "Cinisello Balsamo, MI",
@@ -561,6 +657,30 @@
     "red_flags": "La RAL indicata e il livello (4° livello Commercio) risultano bassi per un ingegnere magistrale con 7 anni di esperienza; inoltre si tratta di un ruolo prevalentemente tecnico/metrologico e non di ingegneria avanzata o R&D.",
     "url": "https://it.indeed.com/viewjob?jk=c8b11ac953f502f9",
     "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "JUNIOR PROCESS ENGINEER - BoP (Balance of Plant)",
+    "azienda": "Franco Tosi Meccanica S.p.A.",
+    "localita": "Legnano, Lombardia, Italia",
+    "ral": "30.000,00-35.000,00 EUR all'anno",
+    "match_score": 4,
+    "motivo_match": "Il settore delle turbomacchine e degli impianti energetici è in linea, ma il ruolo è esplicitamente Junior e focalizzato su ingegneria di processo standard e P&ID, disallineato rispetto a 7 anni di esperienza avanzata in R&D, test e failure analysis.",
+    "red_flags": "Posizione esplicitamente junior con stipendio ridotto e forte orientamento alla documentazione di processo/P&ID rispetto al profilo senior del candidato.",
+    "url": "https://it.indeed.com/viewjob?jk=c6803f22a2f067ea",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Software Test Engineer",
+    "azienda": "ELT Group",
+    "localita": "Milano",
+    "ral": "A partire da 36.000 EUR",
+    "match_score": 4,
+    "motivo_match": "Il ruolo richiede programmazione C++ e Python e validazione di sistemi complessi, ma l'impostazione è puramente di test software/IT anziché validazione di macchine elettromeccaniche.",
+    "red_flags": "Ruolo troppo focalizzato su software testing informatico/difesa elettronica piuttosto che su sistemi energetici e macchine industriali.",
+    "url": "https://it.indeed.com/viewjob?jk=5565555747dea152",
+    "data_rilevazione": "2026-12-29",
     "stato": "Nuovo"
   },
   {
@@ -768,6 +888,66 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "IT SOLUTIONS ARCHITECT",
+    "azienda": "Actia Italia",
+    "localita": "Rho, LOM, Italy",
+    "ral": "€ 30.000 - € 45.000",
+    "match_score": 3,
+    "motivo_match": "Il candidato ha competenze di analisi dati e problem solving, ma il ruolo è focalizzato su IT, integrazione software e architettura applicativa.",
+    "red_flags": "Ruolo puramente IT/software gestionale e di architettura applicativa, totalmente disalineato dal core engineering di prodotto, macchine e sistemi energetici.",
+    "url": "https://it.indeed.com/viewjob?jk=34f55ed882029d46",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Junior Process Engineer",
+    "azienda": "ELDOR CORPORATION SPA",
+    "localita": "Orsenigo (CO)",
+    "ral": "Non specificata",
+    "match_score": 3,
+    "motivo_match": "Il profilo richiede esplicitamente una figura Junior e si focalizza su ingegneria di processo e documentazione tecnica, non allineato con i 7 anni di esperienza senior in R&D e testing del candidato.",
+    "red_flags": "Ruolo junior, focus su processo/documentazione standard, distanza geografica elevata da Ossona (~1 ora e mezza in auto).",
+    "url": "https://it.indeed.com/viewjob?jk=5ecd1dbe927be584",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Ispettore PED - Lombardia",
+    "azienda": "SGS",
+    "localita": "Milano, LOM, Italy",
+    "ral": "€ 50.000 - € 65.000",
+    "match_score": 3,
+    "motivo_match": "Il ruolo richiede competenze affini sui sistemi energetici e pressione, ma è focalizzato al 100% su ispezioni normative e conformità burocratica (Organismo Notificato) piuttosto che su R&D o test di laboratorio.",
+    "red_flags": "Ruolo fortemente ispettivo e normativo (PED), con frequenti trasferte in campo, lontano dal profilo di sviluppo sperimentale, prototipazione e RCA del candidato.",
+    "url": "https://it.indeed.com/viewjob?jk=7ed78d5429c851d9",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Tirocinio Ingegnere energetico sviluppo ottimizzazione e gestione impianti rinnovabili e TLRS",
+    "azienda": "Brianza Energia Ambiente S.p.a.",
+    "localita": "Desio, MB",
+    "ral": "€800,00 al mese",
+    "match_score": 3,
+    "motivo_match": "Il ruolo riguarda l'analisi energetica e la termodinamica applicata alle reti di teleriscaldamento e FER.",
+    "red_flags": "Si tratta di uno stage post-laurea con indennità bassa, inadatto a un profilo con 7 anni di esperienza senior. Inoltre, la sede di Desio è fuori dal raggio geografico di 45 min da Ossona.",
+    "url": "https://it.indeed.com/viewjob?jk=b6ab7a507f47b4cd",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Project Developer | Fotovoltaico C&I",
+    "azienda": "desmo®",
+    "localita": "Milano (In sede)",
+    "ral": "Non specificata",
+    "match_score": 3,
+    "motivo_match": "Background energetico generale ma focalizzato su fotovoltaico, distante dal core di macchine e sistemi termofluidodinamici.",
+    "red_flags": "Sede a Milano, settore fotovoltaico puro lontano dall'esperienza del candidato su macchine e compressori.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4504664359/",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Customer Service Manager",
     "azienda": "Actia Italia",
     "localita": "Rho, LOM, Italy",
@@ -876,6 +1056,18 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Innovation Consultant",
+    "azienda": "Leyton",
+    "localita": "Milano",
+    "ral": "€31.000– €35.000",
+    "match_score": 2,
+    "motivo_match": "Il profilo è fortemente tecnico ed esperto in R&D sperimentale e macchine, mentre il ruolo è di natura consulenziale, fiscale e normativa.",
+    "red_flags": "Azienda di consulenza generalista, forte componente burocratica/fiscale (iperammortamento), RAL bassa rispetto all'esperienza.",
+    "url": "https://it.indeed.com/viewjob?jk=0d3cca5440a1c339",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "R&D Product Development Specialist",
     "azienda": "TDC Technology Dedicated to Care srl",
     "localita": "Arese (MI)",
@@ -921,6 +1113,30 @@
     "red_flags": "Posizione esecutiva per diplomati (cablatore), focus su attività manuali di officina, livello contrattuale basso e RAL non in linea con un senior R&D.",
     "url": "https://it.indeed.com/viewjob?jk=00dd95d7513be741",
     "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Junior System Engineer",
+    "azienda": "Intesa Sanpaolo S.p.A.",
+    "localita": "Milano, IT",
+    "ral": "A partire da 35.650 €",
+    "match_score": 1,
+    "motivo_match": "Il ruolo è focalizzato sull'IT bancario e sulla gestione di endpoint Apple, completamente estraneo alle macchine industriali e ai sistemi energetici.",
+    "red_flags": "Settore bancario, IT/system engineering puro focalizzato su macOS e MDM, livello junior (1-3 anni).",
+    "url": "https://it.indeed.com/viewjob?jk=9d4a78414381a1d4",
+    "data_rilevazione": "2026-12-29",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "UNIX SYSTEM ENGINEER",
+    "azienda": "Reverse (per Iliad)",
+    "localita": "Milano",
+    "ral": "Da 31.500 euro",
+    "match_score": 1,
+    "motivo_match": "Ruolo puramente informatico e sistemistico (Linux/Unix), completamente slegato dal background in ingegneria energetica, macchine industriali e meccatronica.",
+    "red_flags": "Profilo IT/System Engineering software e reti, assenza totale di contenuti elettromeccanici o di macchine industriali.",
+    "url": "https://it.indeed.com/viewjob?jk=71bd7b177ba0ef8f",
+    "data_rilevazione": "2026-12-29",
     "stato": "Nuovo"
   }
 ]
