@@ -53,14 +53,19 @@ class EvaluationBatch(BaseModel):
     jobs: List[EvaluatedJob]
 
 
-def get_client() -> genai.Client:
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
+def get_client(api_key: str | None = None) -> genai.Client:
+    key = api_key or os.environ.get("GEMINI_API_KEY")
+    if not key:
         raise ValueError("Variabile d'ambiente GEMINI_API_KEY mancante.")
-    return genai.Client(api_key=api_key)
+    return genai.Client(api_key=key)
 
 
-def evaluate_career_page(client: genai.Client, page: dict, max_retries: int = 4) -> list[dict]:
+def evaluate_career_page(
+    client: genai.Client,
+    page: dict,
+    max_retries: int = 4,
+    sleep_before: int = 10,
+) -> list[dict]:
     prompt = (
         f"Azienda: {page['azienda']}\n"
         f"Comune sede: {page['comune']}\n"
@@ -69,7 +74,8 @@ def evaluate_career_page(client: genai.Client, page: dict, max_retries: int = 4)
         "Estrai le eventuali posizioni ingegneristiche/tecniche aperte e valutale."
     )
 
-    time.sleep(10)  # rispetto rate limit base Free Tier
+    if sleep_before > 0:
+        time.sleep(sleep_before)  # rispetto rate limit base Free Tier
 
     for attempt in range(1, max_retries + 1):
         try:
