@@ -107,6 +107,21 @@ if not check_password():
 
 st.title("Job Hunter — Annunci Filtrati")
 
+
+
+DB_FILE = "data/jobs_db.json"
+
+if not os.path.exists(DB_FILE):
+    st.info("Nessun dato ancora disponibile. Lancia la GitHub Action 'Daily Job Check' per popolare il database.")
+    st.stop()
+
+with open(DB_FILE, "r", encoding="utf-8") as f:
+    jobs = json.load(f)
+
+if not jobs:
+    st.info("Database vuoto.")
+    st.stop()
+
 with st.expander("➕ Analizza e aggiungi annuncio manuale"):
     with st.form("manual_job_form", clear_on_submit=True):
         manual_url = st.text_input("URL annuncio (LinkedIn, Indeed, ecc.)")
@@ -164,19 +179,6 @@ with st.expander("➕ Analizza e aggiungi annuncio manuale"):
                         st.error(msg)
                 else:
                     st.warning("Nessun annuncio estratto o errore LLM. Controlla i log di Streamlit o riprova tra qualche secondo.")
-
-DB_FILE = "data/jobs_db.json"
-
-if not os.path.exists(DB_FILE):
-    st.info("Nessun dato ancora disponibile. Lancia la GitHub Action 'Daily Job Check' per popolare il database.")
-    st.stop()
-
-with open(DB_FILE, "r", encoding="utf-8") as f:
-    jobs = json.load(f)
-
-if not jobs:
-    st.info("Database vuoto.")
-    st.stop()
 
 df = pd.DataFrame(jobs)
 df["_orig_idx"] = df.index
