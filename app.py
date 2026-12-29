@@ -6,6 +6,8 @@ import re
 import pandas as pd
 import requests
 import streamlit as st
+import datetime
+from src.llm_evaluator import evaluate_career_page, get_client
 
 st.set_page_config(page_title="Job Hunter - Dashboard", layout="wide")
 
@@ -104,6 +106,64 @@ if not check_password():
     st.stop()
 
 st.title("Job Hunter — Annunci Filtrati")
+
+with st.expander("➕ Analizza e aggiungi annuncio manuale"):
+    with st.form("manual_job_form", clear_on_submit=True):
+        manual_url = st.text_input("URL annuncio (LinkedIn, Indeed, ecc.)")
+        manual_desc = st.text_area("Incolla la descrizione completa dell'annuncio", height=200)
+        submitted = st.form_submit_button("Valuta con LLM e salva nel DB")
+
+        if submitted:
+            if not manual_desc.strip():
+                st.warning("Incolla almeno la descrizione dell'annuncio.")
+            elif "GEMINI_API_KEY" not in st.secrets:
+                st.error("Aggiungi GEMINI_API_KEY nei Secrets di Streamlit Cloud.")
+            else:
+                page_input = {
+                    "azienda": "Da annuncio",
+                    "comune": "Da annuncio",
+                    "url": manual_url.strip(),
+                    "testo": manual_desc.strip(),
+                }
+                with st.spinner("Valutazione in corso con llm_evaluator..."):
+                    try:
+                        client = get_client(api_key=st.secrets["GEMINI_API_KEY"])
+                        evaluated_jobs = evaluate_career_page(
+                            client,
+                            page_input,
+                            max_retries=3,
+                            sleep_before=0,
+                        )
+                    except Exception as e:
+                        evaluated_jobs = []
+                        st.error(f"Errore chiamata LLM: {e}")
+
+                if evaluated_jobs:
+                    today_str = datetime.date.today().isoformat()
+                    for new_job in evaluated_jobs:
+                        new_job["data_rilevazione"] = today_str
+                        new_job["stato"] = "Nuovo"
+                        # Se l'URL è stato fornito a mano, garantiamo che resti quello esatto
+                        if manual_url.strip():
+                            new_job["url"] = manual_url.strip()
+                        jobs.insert(0, new_job)
+
+                    first = evaluated_jobs[0]
+                    ok, msg = save_db_to_github(
+                        jobs,
+                        DB_FILE,
+                        commit_msg=f"Add manual job: {first.get('azienda')} - {first.get('titolo')}",
+                    )
+                    if ok:
+                        st.success(
+                            f"Aggiunti {len(evaluated_jobs)} annunci "
+                            f"(es. [{first.get('match_score')}/10] {first.get('titolo')} @ {first.get('azienda')}) — {msg}"
+                        )
+                        st.rerun()
+                    else:
+                        st.error(msg)
+                else:
+                    st.warning("Nessun annuncio estratto o errore LLM. Controlla i log di Streamlit o riprova tra qualche secondo.")
 
 DB_FILE = "data/jobs_db.json"
 
