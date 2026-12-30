@@ -300,6 +300,30 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Mechanical Engineering Team Leader",
+    "azienda": "The IMA Group",
+    "localita": "Bareggio, LOM, Italy",
+    "ral": "€ 55.000",
+    "match_score": 6,
+    "motivo_match": "Buona vicinanza geografica e forte legame con macchine automatiche e miglioramento continuo, penalizzato parzialmente dalla laurea richiesta in meccanica (il candidato è energetico) e da una forte componente di coordinamento CAD/progettazione.",
+    "red_flags": "Richiesta laurea in Ingegneria Meccanica (vs Energetica del candidato) e focus molto marcato sulla progettazione CAD/PDM e gestione team rispetto al core di test/RCA pura.",
+    "url": "https://it.indeed.com/viewjob?jk=7e325391a1a52866",
+    "data_rilevazione": "2026-12-30",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "TEST ENGINEER – Laboratori Alta e Media Tensione / Cavi",
+    "azienda": "Wyser",
+    "localita": "Milano",
+    "ral": "Non specificata",
+    "match_score": 6,
+    "motivo_match": "Ruolo di test engineer su sistemi elettrici ad alta/media tensione, affine alle competenze su sistemi elettromeccanici e di controllo.",
+    "red_flags": "Societa di recruiting/selezione (Wyser), focus specifico su cavi/alta tensione anziché macchine industriali.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4505086658/",
+    "data_rilevazione": "2026-12-30",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Senior Project Engineer - Machine Tools",
     "azienda": "Yamazaki Mazak (tramite CarusiHR & Co.)",
     "localita": "Cerro Maggiore (MI)",
@@ -588,6 +612,18 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Project Management & After-Sales Service Engineer",
+    "azienda": "SKYWORTH Solar",
+    "localita": "Milano (In sede)",
+    "ral": "Non specificata",
+    "match_score": 5,
+    "motivo_match": "Coinvolge project engineering e supporto post-vendita su sistemi energetici, vicino alle competenze di coordinamento interfunzionale.",
+    "red_flags": "Forte componente after-sales/service rispetto alla progettazione o test in R&D.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4507014101/",
+    "data_rilevazione": "2026-12-30",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Firmware Engineer",
     "azienda": "Pietro Fiorentini",
     "localita": "Rosate (MI)",
@@ -657,6 +693,18 @@
     "red_flags": "La RAL indicata e il livello (4° livello Commercio) risultano bassi per un ingegnere magistrale con 7 anni di esperienza; inoltre si tratta di un ruolo prevalentemente tecnico/metrologico e non di ingegneria avanzata o R&D.",
     "url": "https://it.indeed.com/viewjob?jk=c8b11ac953f502f9",
     "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Project Developer - Impianti rinnovabili C&I",
+    "azienda": "Melt Group",
+    "localita": "Milano (Ibrido)",
+    "ral": "35.000 EUR - 45.000 EUR all'anno",
+    "match_score": 4,
+    "motivo_match": "Inquadrabile nella filiera energetica, ma orientato allo sviluppo di progetti commerciali/autorizzativi di impianti piuttosto che R&D o testing.",
+    "red_flags": "Societa di consulenza/recruiting (Melt Group), ruolo più di sviluppo commerciale/autorizzativo che ingegneria di prodotto o test.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4505962874/",
+    "data_rilevazione": "2026-12-30",
     "stato": "Nuovo"
   },
   {
@@ -885,6 +933,30 @@
     "red_flags": "Sede a Milano (fuori zona rispetto a Ossona) e ruolo senior di gestione impiantistica pura.",
     "url": "https://www.linkedin.com/comm/jobs/view/4505193086",
     "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Ground Operations Engineer",
+    "azienda": "Skytechnology (Akronos Technologies Group)",
+    "localita": "Milano",
+    "ral": "28.000 EUR - 45.000 EUR",
+    "match_score": 3,
+    "motivo_match": "Il profilo possiede forti capacità di problem solving e diagnostica, ma il ruolo è focalizzato sulle operazioni satellitari di terra (spazio/telecomunicazioni) e richiede lauree specifiche e protocolli non allineati con la formazione in ingegneria energetica e macchine industriali.",
+    "red_flags": "Azienda di servizi di ingegneria (body rental/consulenza), settore aerospaziale/telecomunicazioni distante dal background del candidato, turni rotativi e reperibilità, requisiti specifici di dominio (SCOS-2000, CCSDS PUS) non posseduti.",
+    "url": "https://it.indeed.com/viewjob?jk=610992e4ade31362",
+    "data_rilevazione": "2026-12-30",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "AI Scientist - P.IVA",
+    "azienda": "Kalpa",
+    "localita": "Milano, LOM, Italy",
+    "ral": "Non specificata",
+    "match_score": 3,
+    "motivo_match": "Il candidato ha competenze di programmazione e Python/AI, ma il ruolo è focalizzato su Computer Vision e Deep Learning medico/chirurgico, distante dal core industriale ed elettromeccanico.",
+    "red_flags": "Richiesta Partita IVA, contratto di consulenza/body rental, settore medicale/software AI puro anziché macchine industriali o sistemi energetici.",
+    "url": "https://it.indeed.com/viewjob?jk=c0c1b36ae1abb3ae",
+    "data_rilevazione": "2026-12-30",
     "stato": "Nuovo"
   },
   {
