@@ -1,4 +1,5 @@
 import base64
+import datetime
 import hmac
 import json
 import os
@@ -6,7 +7,6 @@ import re
 import pandas as pd
 import requests
 import streamlit as st
-import datetime
 from src.llm_evaluator import evaluate_career_page, get_client
 
 st.set_page_config(page_title="Job Hunter - Dashboard", layout="wide")
@@ -107,8 +107,6 @@ if not check_password():
 
 st.title("Job Hunter — Annunci Filtrati")
 
-
-
 DB_FILE = "data/jobs_db.json"
 
 if not os.path.exists(DB_FILE):
@@ -158,6 +156,7 @@ with st.expander("➕ Analizza e aggiungi annuncio manuale"):
                     for new_job in evaluated_jobs:
                         new_job["data_rilevazione"] = today_str
                         new_job["stato"] = "Nuovo"
+                        new_job["nuovo_ultimo_run"] = True
                         # Se l'URL è stato fornito a mano, garantiamo che resti quello esatto
                         if manual_url.strip():
                             new_job["url"] = manual_url.strip()
@@ -185,7 +184,25 @@ df["_orig_idx"] = df.index
 df["ral_display"] = df["ral"].apply(format_ral) if "ral" in df.columns else "N/D"
 df["ral_max_k"] = df["ral_display"].apply(extract_max_ral_k)
 
-col1, col2, col3 = st.columns([2, 2, 2])
+# Gestione sicura della novità (anche per vecchi record senza il flag)
+if "nuovo_ultimo_run" not in df.columns:
+    df["nuovo_ultimo_run"] = False
+else:
+    df["nuovo_ultimo_run"] = df["nuovo_ultimo_run"].fillna(False).astype(bool)
+
+today_ts = pd.Timestamp(datetime.date.today())
+df["data_dt"] = pd.to_datetime(df.get("data_rilevazione"), errors="coerce")
+df["giorni_fa"] = (today_ts - df["data_dt"]).dt.days
+
+# Metriche sintetiche in alto
+m1, m2, m3 = st.columns(3)
+m1.metric("Totale nel DB", len(df))
+m2.metric("🆕 Ultimo run", int(df["nuovo_ultimo_run"].sum()))
+m3.metric("⚡ Ultimi 3 giorni", int((df["giorni_fa"] <= 3).sum()))
+
+st.divider()
+
+col1, col2, col3, col4 = st.columns([2, 2, 2, 2])
 with col1:
     min_score = st.slider("Punteggio minimo (match_score)", 0, 10, 6)
 with col2:
@@ -194,6 +211,11 @@ with col3:
     ral_filter = st.selectbox(
         "Filtro RAL",
         ["Tutte", "Solo con RAL indicata", "Solo N/D", "RAL max ≥ 45k", "RAL max ≥ 50k"],
+    )
+with col4:
+    novelty_filter = st.selectbox(
+        "Novità",
+        ["Tutti", "Solo ultimo run", "Oggi", "Ultimi 3 giorni", "Ultimi 7 giorni"],
     )
 
 filtered = df[df["match_score"] >= min_score]
@@ -212,15 +234,35 @@ elif ral_filter in ("RAL max ≥ 45k", "RAL max ≥ 50k"):
     target = 45.0 if "45k" in ral_filter else 50.0
     filtered = filtered[filtered["ral_max_k"].notna() & (filtered["ral_max_k"] >= target)]
 
+if novelty_filter == "Solo ultimo run":
+    filtered = filtered[filtered["nuovo_ultimo_run"]]
+elif novelty_filter == "Oggi":
+    filtered = filtered[filtered["giorni_fa"] == 0]
+elif novelty_filter == "Ultimi 3 giorni":
+    filtered = filtered[filtered["giorni_fa"] <= 3]
+elif novelty_filter == "Ultimi 7 giorni":
+    filtered = filtered[filtered["giorni_fa"] <= 7]
+
 st.write(f"Annunci mostrati: **{len(filtered)}** su {len(df)}")
 
 for _, row in filtered.iterrows():
     orig_idx = int(row["_orig_idx"])
     score = row.get("match_score", 0)
     ral_display = row.get("ral_display", "N/D")
+    giorni_fa = row.get("giorni_fa")
+    is_new_run = bool(row.get("nuovo_ultimo_run", False))
+
     badge = "🟢" if score >= 8 else ("🟡" if score >= 6 else "⚪")
+    new_tag = ""
+    if is_new_run:
+        new_tag = "🆕 [NUOVO] "
+    elif pd.notna(giorni_fa) and giorni_fa == 0:
+        new_tag = "🆕 [OGGI] "
+    elif pd.notna(giorni_fa) and giorni_fa == 1:
+        new_tag = "⚡ [IERI] "
+
     header = (
-        f"{badge} [{score}/10] {row.get('titolo')} — {row.get('azienda')} "
+        f"{new_tag}{badge} [{score}/10] {row.get('titolo')} — {row.get('azienda')} "
         f"({row.get('localita')}) | 💰 {ral_display}"
     )
 
