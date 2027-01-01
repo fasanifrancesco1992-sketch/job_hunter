@@ -90,6 +90,11 @@ def run_jobspy_search(seen_urls: set[str], seen_keys: set[str]) -> list[dict]:
 def main():
     client = get_client()
     db = load_db()
+
+    # Reset del flag sui vecchi annunci prima della nuova scansione
+    for j in db:
+        j["nuovo_ultimo_run"] = False
+
     seen_keys = {f"{j.get('azienda', '').lower()}|{j.get('titolo', '').lower()}" for j in db}
     seen_urls = {str(j.get("url", "")).strip() for j in db if j.get("url")}
     today = datetime.date.today().isoformat()
@@ -119,6 +124,7 @@ def main():
                 continue
             job["data_rilevazione"] = today
             job["stato"] = "Nuovo"
+            job["nuovo_ultimo_run"] = True  # Flag per evidenziare l'ultima esecuzione
             db.append(job)
             seen_keys.add(key)
             if job.get("url"):
