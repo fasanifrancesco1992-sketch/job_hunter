@@ -36,6 +36,18 @@
     "stato": "Nuovo"
   },
   {
+    "titolo": "Project Engineer – Impianti Industriali",
+    "azienda": "WeHunt",
+    "localita": "Milano",
+    "ral": "Non specificata",
+    "match_score": 8,
+    "motivo_match": "Il ruolo di Project Engineer su impianti industriali si allinea con le competenze di coordinamento interfunzionale e sistemi energetici del candidato.",
+    "red_flags": "WeHunt è una società di selezione/agenzia, possibile presenza di dinamiche di body rental o intermediazione.",
+    "url": "https://www.linkedin.com/comm/jobs/view/4506550668/",
+    "data_rilevazione": "2027-01-01",
+    "stato": "Nuovo"
+  },
+  {
     "titolo": "Senior Test Engineer",
     "azienda": "Wyser",
     "localita": "Milano",
@@ -153,6 +165,18 @@
     "red_flags": "Sede a Milano, logistica da valutare rispetto a Ossona.",
     "url": "https://www.linkedin.com/comm/jobs/view/4472044324",
     "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Ingegnere Meccanico (Automazione Industriale)",
+    "azienda": "O.M.A.R. S.r.l.",
+    "localita": "Trezzano sul Naviglio (MI)",
+    "ral": "Non specificata",
+    "match_score": 7,
+    "motivo_match": "Buona vicinanza geografica e focus su macchine automatiche industriali, in linea con l'esperienza elettromeccanica e sui sistemi di controllo del candidato.",
+    "red_flags": "La descrizione della posizione è generica e potrebbe virare verso la progettazione meccanica pura o il CAD senza una chiara enfasi su testing e R&D.",
+    "url": "https://www.blisteromar.com/contatti/lavora-con-noi/",
+    "data_rilevazione": "2027-01-01",
     "stato": "Nuovo"
   },
   {
@@ -1197,6 +1221,18 @@
     "red_flags": "Posizione esecutiva per diplomati (cablatore), focus su attività manuali di officina, livello contrattuale basso e RAL non in linea con un senior R&D.",
     "url": "https://it.indeed.com/viewjob?jk=00dd95d7513be741",
     "data_rilevazione": "2026-12-28",
+    "stato": "Nuovo"
+  },
+  {
+    "titolo": "Test Automation Engineer",
+    "azienda": "NTT DATA",
+    "localita": "Milano, LOM, Italy",
+    "ral": "27.000 - 39.000 euro lordi annui",
+    "match_score": 1,
+    "motivo_match": "Ruolo puramente informatico e di sviluppo software/testing applicativo, totalmente estraneo all'ingegneria industriale, termofluidodinamica o ai sistemi elettromeccanici.",
+    "red_flags": "Profilo IT/Software puro, fuori target rispetto all'esperienza su macchine industriali e sistemi energetici del candidato.",
+    "url": "https://it.indeed.com/viewjob?jk=0166def940dd68a2",
+    "data_rilevazione": "2027-01-01",
     "stato": "Nuovo"
   },
   {
